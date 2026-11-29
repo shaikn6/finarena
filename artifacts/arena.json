@@ -1,0 +1,186 @@
+{
+  "sentiment": {
+    "dataset": "3 held-out sets: tweets (2,388), manual headlines (267), news snippets (2,000); accuracy shown is the unweighted mean",
+    "models": [
+      {
+        "name": "TF-IDF + logistic regression",
+        "accuracy": 0.7363,
+        "latency_ms": 0.3,
+        "detail": "tweets 76 \u00b7 headlines 73 \u00b7 news snippets 72"
+      },
+      {
+        "name": "FinBERT (zero-shot)",
+        "accuracy": 0.7241,
+        "latency_ms": 13.9,
+        "detail": "tweets 73 \u00b7 headlines 71 \u00b7 news snippets 74"
+      },
+      {
+        "name": "Qwen2.5-0.5B + LoRA, tweets only (previous)",
+        "accuracy": 0.7047,
+        "latency_ms": 99.4,
+        "detail": "tweets 91 \u00b7 headlines 62 \u00b7 news snippets 59"
+      },
+      {
+        "name": "Qwen2.5-0.5B + LoRA, news + tweets",
+        "accuracy": 0.8268,
+        "latency_ms": 99.4,
+        "detail": "tweets 87 \u00b7 headlines 77 \u00b7 news snippets 85"
+      }
+    ],
+    "cascade": [
+      {
+        "threshold": 0.0,
+        "escalated": 0.0,
+        "accuracy": 0.7363,
+        "avg_cost": 0.3
+      },
+      {
+        "threshold": 0.5,
+        "escalated": 0.089,
+        "accuracy": 0.7627,
+        "avg_cost": 9.2
+      },
+      {
+        "threshold": 0.6,
+        "escalated": 0.26,
+        "accuracy": 0.795,
+        "avg_cost": 26.1
+      },
+      {
+        "threshold": 0.7,
+        "escalated": 0.411,
+        "accuracy": 0.8093,
+        "avg_cost": 41.2
+      },
+      {
+        "threshold": 0.8,
+        "escalated": 0.593,
+        "accuracy": 0.8203,
+        "avg_cost": 59.2
+      },
+      {
+        "threshold": 0.85,
+        "escalated": 0.688,
+        "accuracy": 0.8247,
+        "avg_cost": 68.7
+      },
+      {
+        "threshold": 0.9,
+        "escalated": 0.789,
+        "accuracy": 0.8275,
+        "avg_cost": 78.8
+      },
+      {
+        "threshold": 0.95,
+        "escalated": 0.9,
+        "accuracy": 0.8277,
+        "avg_cost": 89.8
+      },
+      {
+        "threshold": 1.01,
+        "escalated": 1.0,
+        "accuracy": 0.8268,
+        "avg_cost": 99.7
+      }
+    ]
+  },
+  "credit": {
+    "dataset": "30,000 card accounts, 6,000 held-out",
+    "models": [
+      {
+        "name": "logistic regression",
+        "auc": 0.7459,
+        "ci": [
+          0.7308,
+          0.76
+        ],
+        "cost": 0.6088
+      },
+      {
+        "name": "random forest",
+        "auc": 0.772,
+        "ci": [
+          0.7585,
+          0.7856
+        ],
+        "cost": 0.5687
+      },
+      {
+        "name": "hist gradient boosting",
+        "auc": 0.7735,
+        "ci": [
+          0.7591,
+          0.7877
+        ],
+        "cost": 0.5618
+      },
+      {
+        "name": "MLP (64-32)",
+        "auc": 0.7601,
+        "ci": [
+          0.7456,
+          0.7761
+        ],
+        "cost": 0.5872
+      },
+      {
+        "name": "ensemble (LR+HGB+MLP)",
+        "auc": 0.7694,
+        "ci": [
+          0.7558,
+          0.7843
+        ],
+        "cost": 0.562
+      },
+      {
+        "name": "segment specialists (HGB x2)",
+        "auc": 0.7698,
+        "ci": [
+          0.7563,
+          0.784
+        ],
+        "cost": 0.5607
+      }
+    ]
+  },
+  "trading": {
+    "dataset": "10 assets, walk-forward 2015-2026, net of costs",
+    "strategies": [
+      {
+        "name": "buy & hold",
+        "sharpe_net": 0.65,
+        "sharpe_gross": 0.65
+      },
+      {
+        "name": "SMA 50/200 crossover",
+        "sharpe_net": 0.48,
+        "sharpe_gross": 0.49
+      },
+      {
+        "name": "12-1 momentum",
+        "sharpe_net": 0.44,
+        "sharpe_gross": 0.48
+      },
+      {
+        "name": "logistic regression",
+        "sharpe_net": 0.35,
+        "sharpe_gross": 0.63
+      },
+      {
+        "name": "gradient boosting",
+        "sharpe_net": 0.24,
+        "sharpe_gross": 0.65
+      },
+      {
+        "name": "MLP",
+        "sharpe_net": 0.34,
+        "sharpe_gross": 0.65
+      },
+      {
+        "name": "CONTROL: shuffled labels",
+        "sharpe_net": 0.1,
+        "sharpe_gross": 0.49
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "credit": {
+    "data": "UCI Default of Credit Card Clients (30,000 accounts, 22% default), 60/20/20 split",
+    "test_auc_hgb": 0.7735,
+    "test_auc_logreg": 0.7459,
+    "threshold": 0.1508,
+    "sex_used_as_feature": false,
+    "age_used_as_feature": true,
+    "marital_status_used_as_feature": true
+  },
+  "sentiment": {
+    "data": "trained on NOSIBLE news snippets, tweets and the training split of the manually labeled headlines; tested on 3 held-out sets (the headline test split is never trained on)",
+    "benchmark": {
+      "TF-IDF + logistic regression": {
+        "tweets": 0.7584,
+        "headlines (manual labels)": 0.7341,
+        "news snippets (NOSIBLE)": 0.7165
+      },
+      "FinBERT (zero-shot)": {
+        "tweets": 0.7253,
+        "headlines (manual labels)": 0.7116,
+        "news snippets (NOSIBLE)": 0.7355
+      },
+      "Qwen2.5-0.5B + LoRA, tweets only (previous)": {
+        "tweets": 0.9066,
+        "headlines (manual labels)": 0.618,
+        "news snippets (NOSIBLE)": 0.5895
+      },
+      "Qwen2.5-0.5B + LoRA, news + tweets": {
+        "tweets": 0.866,
+        "headlines (manual labels)": 0.7678,
+        "news snippets (NOSIBLE)": 0.8465
+      }
+    },
+    "cascade_threshold": 0.8,
+    "cascade": {
+      "threshold": 0.8,
+      "escalated": 0.593,
+      "accuracy": 0.8203,
+      "avg_cost": 59.2
+    },
+    "latency_ms": {
+      "tfidf": 0.3,
+      "llm": 99.4,
+      "finbert": 13.9
+    }
+  }
+}
