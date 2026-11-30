@@ -2,6 +2,7 @@
 import logging
 
 from finarena.models.concurrency import ModelBusy
+from finarena.models.sentiment import StrategyUnavailable
 
 log = logging.getLogger("finarena")
 
@@ -19,7 +20,7 @@ def run_sentiment(registry, texts, strategy):
         raise Unavailable("sentiment models not loaded")
     try:
         return registry.sentiment.predict(texts, strategy)
-    except LookupError as e:
+    except StrategyUnavailable as e:
         raise Unavailable(str(e)) from e
 
 

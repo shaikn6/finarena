@@ -79,6 +79,10 @@ class LLMModel:
         return probs
 
 
+class StrategyUnavailable(LookupError):
+    """The requested strategy needs a model this deployment does not have."""
+
+
 class SentimentService:
     def __init__(self, fast, accurate=None, threshold=0.8):
         self.fast, self.accurate, self.threshold = fast, accurate, threshold
@@ -87,7 +91,7 @@ class SentimentService:
         if strategy == "auto" and self.accurate is None:
             strategy = "fast"  # no LLM on this deployment: the cascade degrades to the fast model
         if strategy == "accurate" and self.accurate is None:
-            raise LookupError("accurate model is not available on this deployment")
+            raise StrategyUnavailable("accurate model is not available on this deployment")
         n = len(texts)
         if strategy == "accurate":
             probs, models, esc = self.accurate.proba(texts), [self.accurate.name] * n, np.zeros(n, bool)
